@@ -1,6 +1,6 @@
 // Lab L2 · result cards that fit portrait and landscape.
 //
-// Target widget tree (Steps 3–5):
+// Widget tree:
 //   GradePage > Scaffold
 //     AppBar > Text('Lab L2 · <your student ID>')
 //     Padding(16) > Column
@@ -47,7 +47,22 @@ class GradePage extends StatelessWidget {
           children: [
             Text('Average: ${avg.toStringAsFixed(1)} · ${gradeFor(avg)}'),
             const SizedBox(height: 16),
-            for (final s in items) ResultCard(student: s),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final cards = [
+                    for (final s in items) ResultCard(student: s),
+                  ];
+                  if (box.maxWidth > breakpoint) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [for (final c in cards) Expanded(child: c)],
+                    );
+                  }
+                  return Column(children: cards);
+                },
+              ),
+            ),
           ],
         ),
       ),
